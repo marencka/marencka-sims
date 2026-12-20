@@ -20,14 +20,14 @@
   background:
     radial-gradient(120% 90% at 50% 38%, rgba(58, 68, 122, .55), transparent 70%),
     linear-gradient(180deg, var(--ui-850) 0%, var(--ui-900) 100%);
-  transition: opacity .5s ease, visibility .5s;
+  transition: opacity .3s ease, visibility .3s;
 }
 
 .boot::before {
   content: "";
   position: absolute;
   inset: -40px;
-  background: url("../assets/poster.jpg") center / cover no-repeat;
+  background: url("../assets/poster.jpg?v=2") center / cover no-repeat;
   filter: blur(42px) saturate(.7);
   opacity: .18;
   pointer-events: none;

@@ -1,5 +1,8 @@
 import { career, skills, traits, motives, wants, fears, ui } from "./content.js";
-import { ready } from "./boot.js";
+import * as boot from "./boot.js";
+
+// A namespace import so a stale cached boot.js (without `reveal`) can't break the HUD.
+const reveal = boot.reveal ?? boot.ready;
 
 const $ = (sel) => document.querySelector(sel);
 const el = (tag, cls) => Object.assign(document.createElement(tag), cls ? { className: cls } : {});
@@ -25,7 +28,7 @@ function ambitionBar(level) {
 
   const fill = el("div", "ambit__fill");
   track.append(fill);
-  ready.then(() => setTimeout(() => { fill.style.width = level * 10 + "%"; }, 140));
+  reveal.then(() => setTimeout(() => { fill.style.width = level * 10 + "%"; }, 140));
 
   wrap.append(track);
   return wrap;
@@ -55,7 +58,7 @@ function traitSlider({ low, high, level }, { at = 0 } = {}) {
   const thumb = el("div", "trait__thumb");
   track.append(fill, thumb);
 
-  ready.then(() => setTimeout(() => {
+  reveal.then(() => setTimeout(() => {
     fill.style.width = level * 10 + "%";
     thumb.style.left = level * 10 + "%";
   }, at));
@@ -95,7 +98,7 @@ function pipTrack(level, { name, unit, at = 0 }) {
   for (let i = 0; i < 10; i++) {
     const seg = el("i", "meter__seg");
     track.append(seg);
-    if (i < level) ready.then(() => setTimeout(() => seg.classList.add("is-filled"), at + i * 40));
+    if (i < level) reveal.then(() => setTimeout(() => seg.classList.add("is-filled"), at + i * 40));
   }
   return track;
 }
@@ -147,9 +150,9 @@ const views = {
 
         const fill = cell.querySelector(".need__fill");
         fill.style.backgroundPosition = `${value}% 0`;
-        ready.then(() =>
+        reveal.then(() =>
           requestAnimationFrame(() =>
-            setTimeout(() => { fill.style.width = value + "%"; }, 60 * i)));
+            setTimeout(() => { fill.style.width = value + "%"; }, 35 * i)));
       });
       mount.append(grid);
     }

@@ -49,14 +49,47 @@
     }
   </script>
 
-  <link rel="stylesheet" href="styles/tokens.css">
-  <link rel="stylesheet" href="styles/hud.css">
-  <link rel="stylesheet" href="styles/dialog.css">
-  <link rel="stylesheet" href="styles/tip.css">
-  <link rel="stylesheet" href="styles/notice.css">
-  <link rel="stylesheet" href="styles/pie.css">
-  <link rel="stylesheet" href="styles/cheat.css">
-  <link rel="stylesheet" href="styles/boot.css">
+  <!-- Cache-busting: run tools/bump-version.sh before each deploy to change every ?v= below. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "./scripts/analytics.js": "./scripts/analytics.js?v=1",
+        "./scripts/boot.js": "./scripts/boot.js?v=1",
+        "./scripts/cheat.js": "./scripts/cheat.js?v=1",
+        "./scripts/content.js": "./scripts/content.js?v=1",
+        "./scripts/dialog.js": "./scripts/dialog.js?v=1",
+        "./scripts/hud.js": "./scripts/hud.js?v=1",
+        "./scripts/notice.js": "./scripts/notice.js?v=1",
+        "./scripts/pie-hub.js": "./scripts/pie-hub.js?v=1",
+        "./scripts/pie.js": "./scripts/pie.js?v=1",
+        "./scripts/router.js": "./scripts/router.js?v=1",
+        "./scripts/scene.js": "./scripts/scene.js?v=1",
+        "./scripts/tip.js": "./scripts/tip.js?v=1"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles/tokens.css?v=1">
+  <link rel="stylesheet" href="styles/hud.css?v=1">
+  <link rel="stylesheet" href="styles/dialog.css?v=1">
+  <link rel="stylesheet" href="styles/tip.css?v=1">
+  <link rel="stylesheet" href="styles/notice.css?v=1">
+  <link rel="stylesheet" href="styles/pie.css?v=1">
+  <link rel="stylesheet" href="styles/cheat.css?v=1">
+  <link rel="stylesheet" href="styles/boot.css?v=1">
+  <link rel="modulepreload" href="scripts/boot.js?v=1">
+  <link rel="modulepreload" href="scripts/hud.js?v=1">
+  <link rel="modulepreload" href="scripts/content.js?v=1">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/benguiat-gothic-bold-bt.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/hud-bg.svg" media="(min-width: 821px)">
+  <link rel="preload" as="image" href="assets/panel-mid.svg" media="(min-width: 821px)">
+  <link rel="preload" as="image" href="assets/panel-right.svg" media="(min-width: 821px)">
+  <link rel="preload" as="image" href="assets/level-up.webp">
+  <link rel="preload" as="image" href="assets/Birdwatch.webp">
+  <link rel="preload" as="image" href="assets/friends.webp">
+  <link rel="preload" as="image" href="assets/blog.webp">
+  <link rel="preload" as="image" href="assets/bugs.webp">
+  <link rel="preload" as="image" href="assets/Zombie.webp">
+  <link rel="preload" as="image" href="assets/fire.webp">
   <link rel="icon" type="image/svg+xml" href="assets/tabs/tab-plumbob.svg">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>
@@ -107,7 +140,7 @@
     <p class="boot__status">Reticulating splines…</p>
   </div>
 
-  <video class="scene" poster="assets/poster.jpg" autoplay muted loop playsinline preload="auto"
+  <video class="scene" poster="assets/poster.jpg?v=2" autoplay muted loop playsinline preload="auto"
     aria-hidden="true"></video>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -232,14 +265,14 @@
 
   </div>
 
-  <script type="module" src="scripts/boot.js"></script>
-  <script type="module" src="scripts/scene.js"></script>
-  <script type="module" src="scripts/hud.js"></script>
-  <script type="module" src="scripts/router.js"></script>
-  <script type="module" src="scripts/tip.js"></script>
-  <script type="module" src="scripts/notice.js"></script>
-  <script type="module" src="scripts/pie.js"></script>
-  <script type="module" src="scripts/cheat.js"></script>
+  <script type="module" src="scripts/boot.js?v=1"></script>
+  <script type="module" src="scripts/scene.js?v=1"></script>
+  <script type="module" src="scripts/hud.js?v=1"></script>
+  <script type="module" src="scripts/router.js?v=1"></script>
+  <script type="module" src="scripts/tip.js?v=1"></script>
+  <script type="module" src="scripts/notice.js?v=1"></script>
+  <script type="module" src="scripts/pie.js?v=1"></script>
+  <script type="module" src="scripts/cheat.js?v=1"></script>
 </body>
 
 </html>

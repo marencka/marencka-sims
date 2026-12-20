@@ -20,11 +20,11 @@ export const skills = [
 ];
 
 export const traits = [
-  { low: "Light mode",  high: "Dark mode",    level: 9 },
+  { low: "Light mode",  high: "Dark mode",    level: 10 },
   { low: "Mouse",  high: "Hotkeys", level: 8 },
   { low: "Night owl",  high: "Early bird",    level: 6 },
-  { low: "Tea", high: "Coffee",  level: 10 },
-  { low: "Introvert",  high: "Extrovert", level: 6 }
+  { low: "Tea", high: "Coffee",  level: 7.5 },
+  { low: "Introvert",  high: "Extrovert", level: 8.5 }
 ];
 
 export const motives = [
@@ -239,9 +239,10 @@ export const source = {
     {
       label: "The scene",
       text: "The background is a real Sim at a real computer. I built her in The Sims 2, sat " +
-            "her down to write, and captured it in OBS, then cut the take to the seven and a " +
-            "half seconds that loop without a seam. It ships as WebM and MP4, with a smaller " +
-            "encode for phones, and holds on a poster frame until it can play."
+            "her down to write, and captured it in OBS, then cut the take to seven seconds and " +
+            "crossfaded the ending into the opening so it loops without a seam. It ships as " +
+            "WebM and MP4, with a smaller encode for phones, and holds on a poster frame " +
+            "until it can play."
     },
     {
       label: "The head",

@@ -15,14 +15,17 @@ const SCRIPT = [
 const root = document.querySelector(".boot");
 const play = window.__intro === "play" && root;
 
-let resolveReady;
+let resolveReady, resolveReveal;
 export const ready = new Promise((res) => { resolveReady = res; });
+// Resolves as the overlay starts fading, so the HUD can animate in underneath it.
+export const reveal = new Promise((res) => { resolveReveal = res; });
 
 if (!play) {
   root?.remove();
+  resolveReveal();
   resolveReady();
 } else {
-  runIntro(root).catch(() => root.remove()).finally(resolveReady);
+  runIntro(root).catch(() => root.remove()).finally(() => { resolveReveal(); resolveReady(); });
 }
 
 async function runIntro(el) {
@@ -65,10 +68,11 @@ async function runIntro(el) {
   finishStep = null;
   keys.abort();
 
-  await wait(reduced ? 200 : 420);
+  await wait(reduced ? 120 : 180);
 
   el.classList.add("is-done");
-  await wait(reduced ? 0 : 520);
+  resolveReveal();
+  await wait(reduced ? 0 : 320);
   el.remove();
 
   if (hud) hud.inert = false;
